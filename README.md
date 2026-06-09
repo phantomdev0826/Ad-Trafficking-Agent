@@ -21,6 +21,7 @@
 - [Overview](#overview)
 - [Features](#features)
 - [Architecture](#architecture)
+- [Screenshots](#screenshots)
 - [Tech Stack](#tech-stack)
 - [Repository Layout](#repository-layout)
 - [Email Subject Rules](#email-subject-rules)
@@ -63,6 +64,23 @@ Conductor automates the typing and the cross-checking, keeps the human in charge
 - **Standardized sheet generation** — pandas + openpyxl emit a canonical layout the trafficking team already trusts.
 - **Idempotent processing** — keyed by `message_id + attachment_hash`; re-processing the same email is a no-op.
 - **Secrets via Secret Manager** — all credentials (Gmail OAuth, Boostr JWT, Ad Manager service account) live in GCP Secret Manager, never in code or env.
+
+## Screenshots
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/workflow.png"  alt="Five-lane workflow: Inbox → Planner → HITL → Executor → Ad server, with steps in each lane"></td>
+<td width="50%"><img src="docs/screenshots/planner.png"   alt="Planner phase — execution trace span waterfall, tool I/O, outbound approval email"></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/approval.png"  alt="Approval email — Gmail-style view with planned actions table, attachment, three reply options"></td>
+<td><img src="docs/screenshots/executor.png"  alt="Executor phase — created Order / Line items / Creatives in Google Ad Manager, confirmation email, audit trail"></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/sheet.png"     alt="Generated trafficking sheet — Excel-style workbook with order summary, line items, totals, PAUSED status"></td>
+<td></td>
+</tr>
+</table>
 
 ## Architecture
 
